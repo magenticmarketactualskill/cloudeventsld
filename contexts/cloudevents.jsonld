@@ -1,0 +1,63 @@
+{
+  "@context": {
+    "@vocab": "https://cloudevents.io/spec/v1.0/#",
+    "ce": "https://cloudevents.io/spec/v1.0/#",
+    "sem": "http://semanticweb.cs.vu.nl/2009/11/sem/",
+    "dcterms": "http://purl.org/dc/terms/",
+    "pav": "http://purl.org/pav/",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "schema": "http://schema.org/",
+    
+    "CloudEvent": "ce:CloudEvent",
+    
+    "id": {
+      "@id": "dcterms:identifier",
+      "@type": "xsd:string"
+    },
+    
+    "source": {
+      "@id": "sem:hasActor",
+      "@type": "@id"
+    },
+    
+    "specversion": {
+      "@id": "pav:version",
+      "@type": "xsd:string"
+    },
+    
+    "type": {
+      "@id": "sem:eventType",
+      "@type": "xsd:string"
+    },
+    
+    "datacontenttype": {
+      "@id": "dcterms:format",
+      "@type": "xsd:string"
+    },
+    
+    "dataschema": {
+      "@id": "dcterms:conformsTo",
+      "@type": "@id"
+    },
+    
+    "subject": {
+      "@id": "dcterms:subject",
+      "@type": "xsd:string"
+    },
+    
+    "time": {
+      "@id": "sem:hasTimeStamp",
+      "@type": "xsd:dateTime"
+    },
+    
+    "data": {
+      "@id": "rdf:value"
+    },
+    
+    "data_base64": {
+      "@id": "ce:data_base64",
+      "@type": "xsd:base64Binary"
+    }
+  }
+}

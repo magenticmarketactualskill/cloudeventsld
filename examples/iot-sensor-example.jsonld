@@ -1,0 +1,22 @@
+{
+  "@context": "https://raw.githubusercontent.com/cloudeventsld/cloudeventsld/main/contexts/cloudevents.jsonld",
+  "@type": "CloudEvent",
+  "id": "sensor-reading-2025-11-12-001",
+  "source": "https://iot.example.com/sensors/temperature/sensor-001",
+  "specversion": "1.0",
+  "type": "com.example.iot.temperature.reading",
+  "datacontenttype": "application/json",
+  "subject": "building-a/floor-2/room-201",
+  "time": "2025-11-12T10:15:30Z",
+  "data": {
+    "sensorId": "sensor-001",
+    "temperature": 22.5,
+    "unit": "celsius",
+    "humidity": 45.2,
+    "location": {
+      "building": "A",
+      "floor": 2,
+      "room": "201"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "@context": "https://raw.githubusercontent.com/cloudeventsld/cloudeventsld/main/contexts/cloudevents.jsonld",
+  "@type": "CloudEvent",
+  "id": "binary-event-001",
+  "source": "https://storage.example.com/bucket/images",
+  "specversion": "1.0",
+  "type": "com.example.storage.object.created",
+  "datacontenttype": "image/png",
+  "subject": "profile-pictures/user-123.png",
+  "time": "2025-11-12T10:30:00Z",
+  "data_base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
+}

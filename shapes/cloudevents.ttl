@@ -1,0 +1,154 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix ce: <https://cloudevents.io/spec/v1.0/#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix sem: <http://semanticweb.cs.vu.nl/2009/11/sem/> .
+@prefix pav: <http://purl.org/pav/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# CloudEvent Node Shape
+ce:CloudEventShape
+  a sh:NodeShape ;
+  sh:targetClass ce:CloudEvent ;
+  sh:name "CloudEvent Shape" ;
+  sh:description "Validates CloudEvents according to the CloudEvents v1.0.2 specification" ;
+  
+  # Required attribute: id
+  sh:property [
+    sh:path dcterms:identifier ;
+    sh:name "id" ;
+    sh:description "Identifies the event. Producers MUST ensure that source + id is unique for each distinct event." ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:datatype xsd:string ;
+    sh:minLength 1 ;
+    sh:message "The 'id' attribute is REQUIRED and MUST be a non-empty string." ;
+  ] ;
+  
+  # Required attribute: source
+  sh:property [
+    sh:path sem:hasActor ;
+    sh:name "source" ;
+    sh:description "Identifies the context in which an event happened." ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:message "The 'source' attribute is REQUIRED and MUST be a non-empty URI-reference." ;
+  ] ;
+  
+  # Required attribute: specversion
+  sh:property [
+    sh:path pav:version ;
+    sh:name "specversion" ;
+    sh:description "The version of the CloudEvents specification which the event uses." ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:datatype xsd:string ;
+    sh:hasValue "1.0" ;
+    sh:message "The 'specversion' attribute is REQUIRED and MUST be '1.0' for CloudEvents v1.0.x." ;
+  ] ;
+  
+  # Required attribute: type
+  sh:property [
+    sh:path sem:eventType ;
+    sh:name "type" ;
+    sh:description "This attribute contains a value describing the type of event related to the originating occurrence." ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:datatype xsd:string ;
+    sh:minLength 1 ;
+    sh:message "The 'type' attribute is REQUIRED and MUST be a non-empty string." ;
+  ] ;
+  
+  # Optional attribute: datacontenttype
+  sh:property [
+    sh:path dcterms:format ;
+    sh:name "datacontenttype" ;
+    sh:description "Content type of data value. This attribute enables data to carry any type of content." ;
+    sh:maxCount 1 ;
+    sh:datatype xsd:string ;
+    sh:message "The 'datacontenttype' attribute is OPTIONAL but if present, MUST adhere to RFC 2046 format." ;
+  ] ;
+  
+  # Optional attribute: dataschema
+  sh:property [
+    sh:path dcterms:conformsTo ;
+    sh:name "dataschema" ;
+    sh:description "Identifies the schema that data adheres to." ;
+    sh:maxCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:message "The 'dataschema' attribute is OPTIONAL but if present, MUST be a non-empty URI." ;
+  ] ;
+  
+  # Optional attribute: subject
+  sh:property [
+    sh:path dcterms:subject ;
+    sh:name "subject" ;
+    sh:description "This describes the subject of the event in the context of the event producer." ;
+    sh:maxCount 1 ;
+    sh:datatype xsd:string ;
+    sh:minLength 1 ;
+    sh:message "The 'subject' attribute is OPTIONAL but if present, MUST be a non-empty string." ;
+  ] ;
+  
+  # Optional attribute: time
+  sh:property [
+    sh:path sem:hasTimeStamp ;
+    sh:name "time" ;
+    sh:description "Timestamp of when the occurrence happened." ;
+    sh:maxCount 1 ;
+    sh:datatype xsd:dateTime ;
+    sh:message "The 'time' attribute is OPTIONAL but if present, MUST adhere to RFC 3339 format." ;
+  ] ;
+  
+  # Optional attribute: data
+  sh:property [
+    sh:path rdf:value ;
+    sh:name "data" ;
+    sh:description "The event payload. This specification does not place any restriction on the type of this information." ;
+    sh:maxCount 1 ;
+    sh:message "The 'data' attribute is OPTIONAL and can contain any type of content." ;
+  ] ;
+  
+  # Optional attribute: data_base64
+  sh:property [
+    sh:path ce:data_base64 ;
+    sh:name "data_base64" ;
+    sh:description "Base64 encoded event payload. Either 'data' or 'data_base64' can be present, but not both." ;
+    sh:maxCount 1 ;
+    sh:datatype xsd:base64Binary ;
+    sh:message "The 'data_base64' attribute is OPTIONAL and MUST be base64 encoded binary data." ;
+  ] .
+
+# Additional validation: data and data_base64 are mutually exclusive
+ce:DataMutualExclusionShape
+  a sh:NodeShape ;
+  sh:targetClass ce:CloudEvent ;
+  sh:name "Data Mutual Exclusion Shape" ;
+  sh:description "Ensures that 'data' and 'data_base64' are mutually exclusive" ;
+  sh:xone (
+    [
+      sh:property [
+        sh:path rdf:value ;
+        sh:minCount 1 ;
+      ]
+    ]
+    [
+      sh:property [
+        sh:path ce:data_base64 ;
+        sh:minCount 1 ;
+      ]
+    ]
+    [
+      sh:property [
+        sh:path rdf:value ;
+        sh:maxCount 0 ;
+      ] ;
+      sh:property [
+        sh:path ce:data_base64 ;
+        sh:maxCount 0 ;
+      ]
+    ]
+  ) ;
+  sh:message "Either 'data' or 'data_base64' can be present, but not both." .

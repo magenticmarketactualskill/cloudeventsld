@@ -1,0 +1,21 @@
+{
+  "@context": "https://raw.githubusercontent.com/cloudeventsld/cloudeventsld/main/contexts/cloudevents.jsonld",
+  "@type": "CloudEvent",
+  "id": "A234-1234-1234",
+  "source": "https://github.com/cloudevents",
+  "specversion": "1.0",
+  "type": "com.github.pull_request.opened",
+  "datacontenttype": "application/json",
+  "dataschema": "https://github.com/schemas/pull_request.json",
+  "subject": "123",
+  "time": "2025-11-12T10:00:00Z",
+  "data": {
+    "action": "opened",
+    "number": 123,
+    "pull_request": {
+      "id": 1,
+      "title": "Add new feature",
+      "state": "open"
+    }
+  }
+}
